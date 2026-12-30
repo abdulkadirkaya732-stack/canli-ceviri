@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CanlıÇeviri</string>
+    <string name="subtitle_notification_channel">Canlı Altyazı Servisi</string>
+    <string name="subtitle_notification_title">CanlıÇeviri Aktif</string>
+    <string name="subtitle_notification_text">Ses ve ekran yazıları Türkçeye çevriliyor…</string>
+    <string name="stop">Durdur</string>
+    <string name="start_overlay">Canlı Altyazıyı Başlat</string>
+    <string name="stop_overlay">Canlı Altyazıyı Durdur</string>
+    <string name="translate_button">Türkçeye Çevir</string>
+    <string name="copy">Kopyala</string>
+    <string name="clear">Temizle</string>
+</resources>
