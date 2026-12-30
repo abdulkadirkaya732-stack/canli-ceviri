@@ -12,6 +12,15 @@ jobs:
       - name: Depoyu indir
         uses: actions/checkout@v4
 
+      - name: Proje dosyasını bul (veya ZIP'ten çıkar)
+        run: |
+          if [ ! -f settings.gradle.kts ] && ls *.zip >/dev/null 2>&1; then
+            unzip -o *.zip
+          fi
+          PROJECT_DIR=$(dirname "$(find . -name settings.gradle.kts | head -n 1)")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+          echo "Bulunan klasör: $PROJECT_DIR"
+
       - name: Java 17 kur
         uses: actions/setup-java@v4
         with:
@@ -24,10 +33,11 @@ jobs:
           gradle-version: '8.7'
 
       - name: Debug APK derle
+        working-directory: ${{ env.PROJECT_DIR }}
         run: gradle assembleDebug --no-daemon
 
       - name: APK dosyasını yükle
         uses: actions/upload-artifact@v4
         with:
           name: CanliCeviri-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
